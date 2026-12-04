@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A single-page Nuxt 3 app that renders an interactive Mapbox 3D map centered on the user's
+A single-page Nuxt 4 app that renders an interactive Mapbox 3D map centered on the user's
 geolocation (falling back to a hardcoded coordinate). It is a "restore Google's discontinued 3D
 terrain view" tool — the entire UI is `app.vue`; there are no pages, components, or API routes yet.
 
@@ -24,7 +24,7 @@ if type resolution looks broken after a fresh checkout.
 
 ## Architecture
 
-- **Nuxt 3** with two modules registered in `nuxt.config.ts`: `@nuxtjs/tailwindcss` (styling; no
+- **Nuxt 4** with two modules registered in `nuxt.config.ts`: `@nuxtjs/tailwindcss` (styling; no
   `tailwind.config` file — defaults only) and `nuxt-mapbox` (wraps mapbox-gl and provides the
   `<MapboxMap>` auto-imported component).
 - **Mapbox token**: `nuxt.config.ts` reads `process.env.MAPBOX_ACCESS_TOKEN` and passes it to the
