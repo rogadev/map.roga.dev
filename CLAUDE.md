@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A single-page Nuxt 3 app that renders an interactive Mapbox 3D map centered on the user's
+A single-page Nuxt 4 app that renders an interactive Mapbox 3D map centered on the user's
 geolocation (falling back to a hardcoded coordinate). It is a "restore Google's discontinued 3D
 terrain view" tool — the entire UI is `app.vue`; there are no pages, components, or API routes yet.
 
@@ -24,15 +24,17 @@ if type resolution looks broken after a fresh checkout.
 
 ## Architecture
 
-- **Nuxt 3** with two modules registered in `nuxt.config.ts`: `@nuxtjs/tailwindcss` (styling; no
+- **Nuxt 4** with two modules registered in `nuxt.config.ts`: `@nuxtjs/tailwindcss` (styling; no
   `tailwind.config` file — defaults only) and `nuxt-mapbox` (wraps mapbox-gl and provides the
   `<MapboxMap>` auto-imported component).
 - **Mapbox token**: `nuxt.config.ts` reads `process.env.MAPBOX_ACCESS_TOKEN` and passes it to the
   `mapbox` module config. Note: `.env.example` correctly names this `MAPBOX_ACCESS_TOKEN`, but the
   README's install steps say `MAPBOX_API_KEY` — the config variable is the authoritative one.
-- **`app.vue`** is the whole app: on mount it calls `navigator.geolocation.getCurrentPosition` and
-  feeds the result into the `<MapboxMap>` `center` option. The map uses a custom Mapbox Studio style
-  (`mapbox://styles/ryanroga/...`) hardcoded in the template.
+- **`app.vue`** is the whole app: the map starts at the fallback coordinate with a 60 degree pitch,
+  adds Mapbox DEM terrain and a sky layer on load if the style lacks them, then `flyTo`s the user's
+  geolocation when it resolves. A status message shows if geolocation is denied or unavailable.
+  Navigation, geolocate, fullscreen, and scale controls are included. The map uses a custom Mapbox
+  Studio style (`mapbox://styles/ryanroga/...`) hardcoded in the script.
 - **`server/`** exists (with its own tsconfig for Nitro) but is currently empty of routes.
 
 ## Conventions

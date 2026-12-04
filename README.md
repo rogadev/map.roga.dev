@@ -62,6 +62,6 @@ Note: Replace "your_mapbox_access_token_here" with your actual Mapbox access tok
    pnpm dev
    ```
 
-6. **Open browser**
-   
-7. **Visit [http://localhost:3000](http://localhost:3000) to view the application.**
+6. **Open the app**
+
+   Visit [http://localhost:3000](http://localhost:3000) to view the application.
