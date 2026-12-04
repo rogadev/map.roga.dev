@@ -10,7 +10,7 @@ useHead({
 });
 
 const MAP_ID = "TheMap";
-const FALLBACK_CENTER: [number, number] = [-68.137343, 45.137451];
+const FALLBACK_CENTER: [number, number] = [-125.6, 49.65]; // Vancouver Island
 const LOCATION_ZOOM = 12;
 
 const coords = ref<{ latitude: number; longitude: number } | null>(null);
@@ -20,7 +20,7 @@ const map = shallowRef<MapboxGl | null>(null);
 const mapOptions = {
   style: "mapbox://styles/ryanroga/cla4jnruj000s15ruek5x1j0q",
   center: FALLBACK_CENTER,
-  zoom: 5,
+  zoom: 6.5,
   pitch: 60,
   maxPitch: 85,
 };
